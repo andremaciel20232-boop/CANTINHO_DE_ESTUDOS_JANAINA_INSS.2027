@@ -34,6 +34,38 @@ test('mínimos de eliminação (item 8.13.4): P1 = 10, P2 = 21 e total = 36 pont
   assert.equal(cfg.eliminacao.zerarElimina, false);   // o edital não elimina por zerar uma área; só pelos três mínimos
 });
 
+test('itens por disciplina vêm da prova de 2022: 14 + 6 + 10 + 10 + 5 + 5 em P1 e 70 em P2', () => {
+  const q = id => porId(id).questoes;
+  assert.deepEqual([q('portugues'), q('etica'), q('constitucional'), q('administrativo'), q('informatica'), q('raciocinio'), q('especificos')], [14, 6, 10, 10, 5, 5, 70]);
+});
+
+test('plano e incidência estão em dia com a análise (rode analise/aplicar-no-edital.js se falhar)', () => {
+  const S = require('../../analise/calcular-prioridades.js');
+  const esperado = {};
+  for (const [id, d] of Object.entries(S.disciplinas)) for (const t of d.topicos) if (t.faixa) (esperado[id] = esperado[id] || {})[t.topico] = t.faixa;
+  assert.deepEqual(JSON.parse(JSON.stringify(cfg.plano.itens)), esperado);
+  const daInc = {}; for (const u of cfg.incidencia.unidades) for (const n of u.itens) daInc[u.disc + '|' + n] = u.faixa;
+  const doPlano = {}; for (const [d, m] of Object.entries(cfg.plano.itens)) for (const [n, f] of Object.entries(m)) doPlano[d + '|' + n] = f;
+  assert.deepEqual(daInc, doPlano);
+});
+
+test('análise: 120 itens esperados por prova; P concentra 69%; tópicos P incluem Plano de Benefícios e os decretos de ética', () => {
+  const S = require('../../analise/calcular-prioridades.js'), todos = Object.values(S.disciplinas).flatMap(d => d.topicos);
+  const soma = f => todos.filter(f).reduce((a, t) => a + t.esperadoPorProva, 0);
+  assert.ok(Math.abs(soma(() => true) - 120) < 0.5);
+  assert.ok(soma(t => t.faixa === 'P') / 120 > 0.65 && soma(t => t.faixa === 'P') / 120 < 0.75);
+  assert.equal(cfg.plano.itens.especificos['9'], 'P'); assert.equal(cfg.plano.itens.etica['1'], 'P');
+  assert.ok(Object.values(cfg.plano.itens).reduce((a, o) => a + Object.keys(o).length, 0) >= 50);
+});
+
+test('plano tático: 4 fases em sequência até a prova, regras e rotina', () => {
+  const T = cfg.planoTatico;
+  assert.equal(T.fases.length, 4);
+  assert.deepEqual(Array.from(T.fases.map(f => [f.deDiasAntes, f.ateDiasAntes])), [[125, 78], [77, 36], [35, 8], [7, 0]]);
+  assert.ok(T.regras.some(r => /anula um certo/.test(r))); assert.equal(T.rotinaSemanal.length, 7);
+  assert.ok(T.fases.every(f => f.tarefas.length >= 4));
+});
+
 test('conteúdo de P1 (item 14.2.2): Português 12, Ética 1, Constitucional 2, Administrativo 9, Informática 6, Raciocínio 4', () => {
   const topos = id => porId(id).linhas.filter(l => /^1 /.test(l)).length;
   assert.equal(topos('portugues'), 12); assert.equal(topos('etica'), 1); assert.equal(topos('constitucional'), 2);
@@ -48,7 +80,8 @@ test('conteúdo de P2 (item 14.2.3): 23 tópicos principais, numerados 1 a 23', 
 test('data da prova provisória: ~4 meses, com selo até a data oficial ser informada', () => {
   assert.equal(cfg.dataProvaPadrao, '2027-04-04'); assert.equal(cfg.dataProvisoria, true);
   assert.equal(cfg.saudacao, 'Janaina');
-  assert.deepEqual(JSON.parse(JSON.stringify(cfg.metaSemanal)), { semanas: 3, ganho: 0.05 });
+  assert.deepEqual(JSON.parse(JSON.stringify(cfg.metaSemanal)), { semanas: 3, ganho: 0 });   // média pura das 3 últimas semanas
+  assert.equal(cfg.pontuacao.erroDesconta, true);
   assert.ok(cfg.disciplinas.every(d => d.meta === undefined));
 });
 
@@ -113,6 +146,61 @@ test('Edital Verticalizado: 101 linhas, na ordem da configuração', async () =>
     await r.pagina.evaluate(() => { navigate('edital'); expandirTodosEdital(); });
     const n = await r.pagina.evaluate(() => { let t = 0; meusDados.forEach(d => percorrerNos(d.topicos, () => t++)); return t; });
     assert.equal(n, 101);
+    assert.deepEqual(r.erros, []);
+  } finally { await r.fechar(); }
+});
+
+test('plano: os níveis de 0 a 4 + a incidência de 2022 marcam os tópicos da análise, e o Montar ciclo dá mais horas a P2 (70 dos 120 itens)', async () => {
+  const r = await A.abrir(T.browser, T.base, { edital: ID });
+  try {
+    r.pagina.on('dialog', d => d.accept());
+    await r.pagina.locator('#ci-abrir').click();
+    // nível 1 em tudo (peso alto) para isolar o efeito do peso da prova (itens x pontos)
+    for (const d of ['portugues', 'etica', 'constitucional', 'administrativo', 'informatica', 'raciocinio', 'especificos']) await r.pagina.locator(`input[name="nv-${d}"][value="1"]`).check({ force: true });
+    await Promise.all([r.pagina.waitForEvent('download'), r.pagina.locator('#plano-aplicar').click()]);
+    await r.pagina.waitForFunction(() => planoAplicado);
+    const e = await r.pagina.evaluate(() => {
+      let est = 0, altos = 0; meusDados.forEach(d => percorrerNos(d.topicos, n => { if (n.estrela) est++; if (n.estrela && n.peso === 'alto') altos++; }));
+      const R = mcCalcular(), horas = Object.fromEntries(R.discs.map((d, i) => [d.id, R.horas[i]]));
+      return { est, altos, horas, H: R.H };
+    });
+    const marcados = Object.values(cfg.plano.itens).reduce((a, o) => a + Object.keys(o).length, 0);
+    assert.equal(e.est, marcados);
+    assert.ok(e.altos >= 20 && e.altos < marcados);
+    const total = Object.values(e.horas).reduce((a, b) => a + b, 0);
+    assert.ok(e.horas.especificos / total > 0.4, `P2 deveria receber a maior parte das horas (recebeu ${(e.horas.especificos / total * 100).toFixed(0)}%)`);
+    assert.ok(e.horas.especificos > e.horas.portugues);
+    assert.deepEqual(r.erros, []);
+  } finally { await r.fechar(); }
+});
+
+test('pontuação líquida no INSS: simulado com certos e errados, mínimos conferidos em pontos líquidos', async () => {
+  const r = await A.abrir(T.browser, T.base, { edital: ID, altura: 900 });
+  try {
+    await r.pagina.locator('#sm-novo').click();
+    assert.equal(await r.pagina.locator('#sm-form [data-sme]').count(), 7);
+    // P1: português 14 (10 certos, 2 errados = 8), ética 6 (4/1 = 3), constitucional 10 (6/2 = 4), administrativo 10 (5/3 = 2), informática 5 (3/1 = 2), raciocínio 5 (2/2 = 0) -> 19
+    const dados = { portugues: [10, 2], etica: [4, 1], constitucional: [6, 2], administrativo: [5, 3], informatica: [3, 1], raciocinio: [2, 2], especificos: [40, 25] };   // P2: 40 - 25 = 15
+    for (const [id, [c, e]] of Object.entries(dados)) { await r.pagina.fill(`[data-sm="${id}"]`, String(c)); await r.pagina.fill(`[data-sme="${id}"]`, String(e)); }
+    await r.pagina.locator('#sm-form button[type=submit]').click();
+    const R = await r.pagina.evaluate(() => { const x = calcularEliminacao(), s = resumoSimulado(simulados[0]); return { p1: [x.blocos[0].minimo, x.blocos[0].status, x.blocos[0].pct * x.blocos[0].pontos], p2: [x.blocos[1].minimo, x.blocos[1].status, x.blocos[1].pct * x.blocos[1].pontos], tot: [x.total.minimo, x.total.status], liquido: s.total }; });
+    assert.equal(R.p1[0], 10); assert.equal(R.p1[1], 'ok'); assert.ok(Math.abs(R.p1[2] - 19) < 1e-9);   // 19 >= 10
+    assert.equal(R.p2[0], 21); assert.equal(R.p2[1], 'abaixo');                                         // 15 < 21: eliminaria
+    assert.equal(R.tot[0], 36); assert.equal(R.tot[1], 'abaixo');                                        // 34 < 36
+    assert.equal(R.liquido, 34);
+    assert.deepEqual(r.erros, []);
+  } finally { await r.fechar(); }
+});
+
+test('plano tático no Painel: mostra a fase do dia e as datas a partir da data da prova', async () => {
+  const r = await A.abrir(T.browser, T.base, { edital: ID, altura: 900 });   // relógio de teste: 01/12/2026; prova provisória em 04/04/2027 = 124 dias
+  try {
+    assert.equal(await r.pagina.locator('#pt').isVisible(), true);
+    assert.equal(await r.pagina.locator('#pt-sub').textContent(), 'Fase 1 de 4 · 124 dias para a prova');
+    const txt = await r.pagina.locator('#pt-corpo').innerText();
+    assert.match(txt, /Fase 1 · Base de alto rendimento/); assert.match(txt, /30\/11 a 16\/01/); assert.match(txt, /Plano de Benefícios/);
+    assert.match(txt, /Próxima fase: Fase 2 · Cobertura e segunda passada em 47 dias/);
+    assert.match(txt, /A data da prova é provisória/);
     assert.deepEqual(r.erros, []);
   } finally { await r.fechar(); }
 });

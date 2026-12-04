@@ -1,0 +1,296 @@
+{
+ "historico": {
+  "portugues": {
+   "1": 4792,
+   "2": 300,
+   "3": 74,
+   "4": 94,
+   "5": 733,
+   "6": 256,
+   "7": 532,
+   "8": 577,
+   "9": 260,
+   "10": 113,
+   "11": 512
+  },
+  "portugues_redacao_oficial_12": 458,
+  "portugues_cargo": {
+   "1": 37,
+   "2": 2,
+   "3": 1,
+   "4": 0,
+   "5": 8,
+   "6": 2,
+   "7": 3,
+   "8": 8,
+   "9": 3,
+   "10": 2,
+   "11": 5
+  },
+  "etica": {
+   "1": 323,
+   "_decreto_1171": 308,
+   "_decreto_6029": 15
+  },
+  "constitucional": {
+   "1": 722,
+   "2": 154
+  },
+  "constitucional_det": {
+   "art5": 342,
+   "remedios": 72,
+   "sociais": 88,
+   "nacionalidade": 93,
+   "politicos": 88,
+   "adm_gerais": 118,
+   "servidores": 36
+  },
+  "administrativo": {
+   "1": 0,
+   "2": 147,
+   "3": 326,
+   "4": 661,
+   "5": 201,
+   "6": 301,
+   "7": 118,
+   "8": 234,
+   "9": 189
+  },
+  "administrativo_det": {
+   "8112": 399,
+   "regime_disciplinar": 121,
+   "provimento": 124,
+   "adm_indireta": 187,
+   "principios": 93,
+   "poder_policia": 58,
+   "desfazimento": 72,
+   "processo_9784_competencia": 35
+  },
+  "informatica": {
+   "1": 31,
+   "2": 12,
+   "3": 85,
+   "4": 55,
+   "5": 44,
+   "6": 69
+  },
+  "raciocinio": {
+   "1": 382,
+   "2": 15,
+   "3": 19,
+   "4": 167
+  },
+  "raciocinio_det": {
+   "tabela_verdade": 97,
+   "equivalencias": 106,
+   "argumentacao": 105,
+   "operadores": 53
+  },
+  "especificos": {
+   "1.1": 9,
+   "1.3": 45,
+   "2.2.1": 4,
+   "3.1": 6,
+   "3.2": 16,
+   "3.3": 40,
+   "3.4": 10,
+   "4": 8,
+   "5.1": 12,
+   "5.2": 9,
+   "5.3": 21,
+   "5.4": 15,
+   "6": 16,
+   "7": 12,
+   "8": 9,
+   "10": 13,
+   "11": 15,
+   "12.1": 7,
+   "12.2": 5,
+   "12.3": 3,
+   "12.4": 4,
+   "12.5": 1,
+   "12.6": 6,
+   "12.7": 5,
+   "12.8": 2,
+   "13": 9,
+   "14.1": 18,
+   "14.3": 21,
+   "14.5": 9,
+   "15.2": 35,
+   "17": 21,
+   "21": 56,
+   "9": 305
+  },
+  "detalhes": {
+   "especificos_9_beneficios": {
+    "Aposentadoria programada (normal e do professor)": 29,
+    "Aposentadoria especial": 25,
+    "Aposentadoria por incapacidade permanente": 20,
+    "Aposentadoria por idade do trabalhador rural": 8,
+    "Auxílio por incapacidade temporária (auxílio-doença)": 20,
+    "Auxílio-acidente": 19,
+    "Pensão por morte": 21,
+    "Auxílio-reclusão": 12,
+    "Salário-família": 14,
+    "Salário-maternidade": 14,
+    "Abono anual": 5,
+    "Acidente de trabalho": 41,
+    "Seguro-desemprego, FAT e abono salarial": 15,
+    "Carência": 20,
+    "Cálculo do valor do benefício": 11,
+    "Dependentes": 15,
+    "Tópicos mesclados sobre benefícios": 15,
+    "Espécies de prestações": 1
+   },
+   "portugues": {
+    "Interpretação de textos (compreensão)": 2585,
+    "Reescrita de frases e substituição de trechos": 1147,
+    "Coerência e coesão": 656,
+    "Pontuação": 577,
+    "Crase": 256,
+    "Clareza e correção": 280,
+    "Tipologia e gênero textual": 300,
+    "Concordância": 260,
+    "Verbos": 198,
+    "Conjunção": 188,
+    "Significação de vocábulos e expressões": 223,
+    "Sintaxe: funções sintáticas": 229,
+    "Regência (casos gerais)": 113
+   },
+   "informatica": {
+    "Windows": 46,
+    "Word": 39,
+    "Excel": 31,
+    "PowerPoint": 15,
+    "Navegadores": 31,
+    "Correio eletrônico": 13,
+    "Ameaças (vírus, worms etc.)": 29,
+    "Recursos de segurança": 27,
+    "Backup": 10,
+    "Redes e protocolos": 16,
+    "Hardware": 10
+   },
+   "raciocinio": {
+    "Tabela-verdade": 97,
+    "Equivalências lógicas": 106,
+    "Argumentação (argumentos e diagramas)": 105,
+    "Operadores lógicos": 53,
+    "Proposições": 18,
+    "Tautologia, contradição e contingência": 15,
+    "Porcentagem": 167,
+    "Conjuntos": 19
+   },
+   "constitucional": {
+    "art5": 342,
+    "remedios": 72,
+    "sociais": 88,
+    "nacionalidade": 93,
+    "politicos": 88,
+    "adm_gerais": 118,
+    "servidores": 36
+   },
+   "administrativo": {
+    "8112": 399,
+    "regime_disciplinar": 121,
+    "provimento": 124,
+    "adm_indireta": 187,
+    "principios": 93,
+    "poder_policia": 58,
+    "desfazimento": 72,
+    "processo_9784_competencia": 35
+   },
+   "etica": {
+    "Decreto 1.171/1994 (Código de Ética)": 308,
+    "Decreto 6.029/2007 (Sistema de Gestão da Ética)": 15
+   }
+  }
+ },
+ "prova2022": {
+  "portugues": {
+   "1": 5,
+   "2": 1,
+   "3": 1,
+   "5": 4,
+   "8": 1,
+   "9": 1,
+   "11": 1
+  },
+  "etica": {
+   "1": 6
+  },
+  "constitucional": {
+   "1": 6,
+   "2": 4
+  },
+  "administrativo": {
+   "1": 1,
+   "2": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1,
+   "7": 1,
+   "8": 2,
+   "9": 1
+  },
+  "informatica": {
+   "1": 1,
+   "3": 1,
+   "4": 1,
+   "5": 1,
+   "6": 1
+  },
+  "raciocinio": {
+   "1": 2,
+   "2": 1,
+   "3": 1,
+   "4": 1
+  },
+  "especificos": {
+   "1.3": 7,
+   "2.2.1": 2,
+   "3.1": 2,
+   "3.2": 1,
+   "3.3": 1,
+   "3.4": 2,
+   "4": 3,
+   "5.2": 4,
+   "5.3": 5,
+   "5.4": 3,
+   "6": 1,
+   "7": 2,
+   "8": 1,
+   "9": 3,
+   "10": 1,
+   "11": 2,
+   "12.1": 1,
+   "12.2": 1,
+   "12.3": 1,
+   "12.6": 1,
+   "12.8": 1,
+   "13": 5,
+   "14.1": 3,
+   "14.2": 1,
+   "14.3": 2,
+   "15.2": 1,
+   "15.3": 3,
+   "16": 2,
+   "17": 5,
+   "21": 3
+  }
+ },
+ "obs": {
+  "portugues_p8_igual_p9": true,
+  "portugues_cargo_itens": 71,
+  "especificos_total_planilha": 829,
+  "especificos_mapeado": 767,
+  "especificos_fora_do_mapa": {
+   "Ações Previdenciárias": 39,
+   "Conselhos Setoriais": 1,
+   "Previdência Complementar": 2,
+   "Sem Classificação": 12,
+   "Atualidades e Conhecimentos Gerais": 8
+  },
+  "especificos_confere": true
+ }
+}
