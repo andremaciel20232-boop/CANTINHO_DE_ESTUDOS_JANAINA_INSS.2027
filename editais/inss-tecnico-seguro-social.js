@@ -187,65 +187,145 @@
     zerarElimina: false
   },
 
-  // Plano estratégico: classificação dos tópicos pela PROVA DE 2022 (única prova usada; amostra pequena, tratar como indício).
-  // Regra: tópico cobrado em 3 ou mais itens = P (estrela + peso alto); em 1 ou 2 itens = A (estrela + peso médio); sem itens = sem marca.
+  // Plano estratégico: classificação dos tópicos pelo CRUZAMENTO do histórico Cebraspe (nível médio) com a prova de 2022. Ver analise/ e PLANO-TATICO.md.
+  // Itens esperados por prova = itens da disciplina x (75% participação histórica + 25% participação em 2022).
+  // P = 1,5 item ou mais por prova (estrela + peso alto); A = de 0,6 a 1,5 (estrela + peso médio); abaixo disso, sem marca.
   // O peso de cada DISCIPLINA vem do nível (0 a 4) informado pela cliente, somado ao peso da disciplina na prova (itens x pontos).
+  // Gerado por analise/aplicar-no-edital.js: não edite à mão (rode o script).
   plano: {
-    versao: 1,
+    versao: 2,
     horasSemana: [0, 2, 2, 2, 2, 2, 2],
     itens: {
-      portugues: { '1': 'P', '5': 'P', '2': 'A', '3': 'A', '8': 'A', '9': 'A', '11': 'A' },
-      etica: { '1': 'P' },
-      constitucional: { '1': 'P', '2': 'P' },
-      administrativo: { '1': 'A', '2': 'A', '3': 'A', '4': 'A', '5': 'A', '6': 'A', '7': 'A', '8': 'A', '9': 'A' },
-      informatica: { '1': 'A', '3': 'A', '4': 'A', '5': 'A', '6': 'A' },
-      raciocinio: { '1': 'A', '2': 'A', '3': 'A', '4': 'A' },
-      especificos: {
-        '1.3': 'P', '4': 'P', '5.2': 'P', '9': 'P', '13': 'P', '14.1': 'P', '15.3': 'P', '17': 'P', '21': 'P',
-        '2.2.1': 'A', '3.1': 'A', '3.2': 'A', '3.3': 'A', '3.4': 'A',
-        '5.3.1': 'A', '5.3.2': 'A', '5.3.3': 'A', '5.3.4': 'A', '5.3.5': 'A', '5.4.1': 'A', '5.4.3': 'A', '5.4.4': 'A',
-        '6': 'A', '7': 'A', '8': 'A', '10': 'A', '11.2': 'A',
-        '12.1': 'A', '12.2': 'A', '12.3': 'A', '12.6': 'A', '12.8': 'A',
-        '14.2': 'A', '14.3': 'A', '15.2': 'A', '16': 'A'
-      }
+      portugues: { "1": "P", "2": "A", "5": "P", "7": "A", "8": "A", "11": "A" },
+      etica: { "1": "P" },
+      constitucional: { "1": "P", "2": "P" },
+      administrativo: { "2": "A", "3": "A", "4": "P", "5": "A", "6": "A", "7": "A", "8": "A", "9": "A" },
+      informatica: { "1": "A", "3": "A", "4": "A", "5": "A", "6": "A" },
+      raciocinio: { "1": "P", "4": "A" },
+      especificos: { "4": "A", "6": "A", "7": "A", "8": "A", "9": "P", "10": "A", "13": "P", "17": "P", "21": "P", "1.3": "P", "3.3": "P", "15.2": "P", "14.1": "P", "14.3": "P", "5.2": "P", "3.2": "A", "3.4": "A", "3.1": "A", "5.1": "A", "2.2.1": "A", "11.1": "P", "11.2": "P", "15.3": "A", "12.1": "A", "12.6": "A", "1.1": "A", "14.5": "A", "5.3.1": "P", "5.3.2": "P", "5.3.3": "P", "5.3.4": "P", "5.3.5": "P", "5.4.1": "P", "5.4.2": "P", "5.4.3": "P", "5.4.4": "P" }
     }
   },
 
-  // Histórico de incidência da banca (referência). Prova do concurso INSS 2022 (Cebraspe), 120 itens, classificados à mão por tópico do edital.
+  // Histórico de incidência da banca (referência). Cebraspe, itens de nível médio dentro do conteúdo do edital do INSS (planilhas do histórico) + prova de 2022.
+  // "questoes" = itens do histórico no grupo; "esperado" = itens esperados por prova; "prova2022" = itens do grupo na prova de 2022.
   // Específico da banca e do cargo: não reaproveite em outro concurso.
   incidencia: {
     banca: 'Cebraspe',
-    fonte: 'Prova de Técnico do Seguro Social do INSS (2022), 120 itens, classificação manual dos itens por tópico do edital',
+    fonte: 'Histórico estatístico da banca (nível médio, certo/errado) nos tópicos do edital do INSS + prova de Técnico do Seguro Social de 2022',
     atualizadoEm: '2026-12-04',
     unidades: [
-      { disc: 'portugues', unidade: 'Interpretação de textos e coesão', itens: ['1'], questoes: 5, faixa: 'P' },
-      { disc: 'portugues', unidade: 'Classes de palavras (pronomes, conjunções)', itens: ['5'], questoes: 4, faixa: 'P' },
-      { disc: 'portugues', unidade: 'Tipologia, ortografia, pontuação, concordância, significação', itens: ['2', '3', '8', '9', '11'], questoes: 5, faixa: 'A' },
-      { disc: 'etica', unidade: 'Código de Ética do servidor e comissões de ética', itens: ['1'], questoes: 6, faixa: 'P' },
-      { disc: 'constitucional', unidade: 'Direitos e garantias fundamentais, nacionalidade e direitos políticos', itens: ['1'], questoes: 6, faixa: 'P' },
-      { disc: 'constitucional', unidade: 'Administração pública (arts. 37 a 41)', itens: ['2'], questoes: 4, faixa: 'P' },
-      { disc: 'administrativo', unidade: 'Conceitos, fontes, organização, agentes, poderes, atos, serviços, controle e Lei 9.784', itens: ['1', '2', '3', '4', '5', '6', '7', '8', '9'], questoes: 10, faixa: 'A' },
-      { disc: 'informatica', unidade: 'Internet, planilhas, Windows e segurança', itens: ['1', '3', '4', '5', '6'], questoes: 5, faixa: 'A' },
-      { disc: 'raciocinio', unidade: 'Proposições, tautologia, conjuntos e porcentagens', itens: ['1', '2', '3', '4'], questoes: 5, faixa: 'A' },
-      { disc: 'especificos', unidade: 'Princípios e organização da Seguridade Social', itens: ['1.3'], questoes: 7, faixa: 'P' },
-      { disc: 'especificos', unidade: 'Receitas da seguridade: contribuições sociais, multas e clube de futebol', itens: ['5.2'], questoes: 4, faixa: 'P' },
-      { disc: 'especificos', unidade: 'Seguro-desemprego do pescador artesanal (defeso)', itens: ['13'], questoes: 5, faixa: 'P' },
-      { disc: 'especificos', unidade: 'LC 142/2013: aposentadoria da pessoa com deficiência', itens: ['17'], questoes: 5, faixa: 'P' },
-      { disc: 'especificos', unidade: 'LOAS: Benefício de Prestação Continuada (BPC)', itens: ['14.1'], questoes: 3, faixa: 'P' },
-      { disc: 'especificos', unidade: 'Compensação previdenciária entre RGPS e RPPS', itens: ['15.3'], questoes: 3, faixa: 'P' },
-      { disc: 'especificos', unidade: 'Plano de Benefícios (salário-maternidade, aposentadoria por idade, reajuste)', itens: ['9'], questoes: 3, faixa: 'P' },
-      { disc: 'especificos', unidade: 'Empresa e empregador doméstico', itens: ['4'], questoes: 3, faixa: 'P' },
-      { disc: 'especificos', unidade: 'CNIS (IN PRES/INSS 128/2022)', itens: ['21'], questoes: 3, faixa: 'P' },
-      { disc: 'especificos', unidade: 'Salário de contribuição (conceito, parcelas, limites, reajuste)', itens: ['5.3.1', '5.3.2', '5.3.3', '5.3.4', '5.3.5'], questoes: 5, faixa: 'A' },
-      { disc: 'especificos', unidade: 'Arrecadação e recolhimento (competência, prazo, multa)', itens: ['5.4.1', '5.4.3', '5.4.4'], questoes: 3, faixa: 'A' },
-      { disc: 'especificos', unidade: 'LOAS: auxílio-inclusão e assistência social (SUAS)', itens: ['14.2', '14.3'], questoes: 3, faixa: 'A' },
-      { disc: 'especificos', unidade: 'Contagem recíproca (CTC)', itens: ['15.2'], questoes: 1, faixa: 'A' },
-      { disc: 'especificos', unidade: 'Segurados do RGPS: obrigatórios, filiação, especial, facultativo', itens: ['3.1', '3.2', '3.3', '3.4'], questoes: 6, faixa: 'A' },
-      { disc: 'especificos', unidade: 'Pensões especiais (legislações especiais)', itens: ['12.1', '12.2', '12.3', '12.6', '12.8'], questoes: 5, faixa: 'A' },
-      { disc: 'especificos', unidade: 'Legislação previdenciária: territorialidade e vigência', itens: ['2.2.1'], questoes: 2, faixa: 'A' },
-      { disc: 'especificos', unidade: 'Crimes, decadência/prescrição e recursos administrativos', itens: ['6', '7', '8'], questoes: 4, faixa: 'A' },
-      { disc: 'especificos', unidade: 'Qualidade de segurado e serviços previdenciários', itens: ['10', '11.2'], questoes: 3, faixa: 'A' },
-      { disc: 'especificos', unidade: 'EC 103/2019', itens: ['16'], questoes: 2, faixa: 'A' }
+      { disc: "portugues", unidade: "Interpretação de textos, coesão, reescrita e clareza", itens: ["1"], questoes: 4792, faixa: "P", esperado: 7.03, prova2022: 5 },
+      { disc: "portugues", unidade: "Classes de palavras (inclui \"se\", \"como\" e \"que\")", itens: ["5"], questoes: 733, faixa: "P", esperado: 1.88, prova2022: 4 },
+      { disc: "portugues", unidade: "Pontuação", itens: ["8"], questoes: 577, faixa: "A", esperado: 0.95, prova2022: 1 },
+      { disc: "portugues", unidade: "Significação das palavras (semântica)", itens: ["11"], questoes: 512, faixa: "A", esperado: 0.87, prova2022: 1 },
+      { disc: "portugues", unidade: "Sintaxe, vozes e colocação pronominal", itens: ["7"], questoes: 532, faixa: "A", esperado: 0.64, prova2022: 0 },
+      { disc: "portugues", unidade: "Tipologia e gênero textual", itens: ["2"], questoes: 300, faixa: "A", esperado: 0.61, prova2022: 1 },
+      { disc: "etica", unidade: "Código de Ética (Decreto 1.171/1994) e Sistema de Gestão da Ética (Decreto 6.029/2007)", itens: ["1"], questoes: 323, faixa: "P", esperado: 6, prova2022: 6 },
+      { disc: "constitucional", unidade: "Direitos e garantias fundamentais (arts. 5º a 17)", itens: ["1"], questoes: 722, faixa: "P", esperado: 7.68, prova2022: 6 },
+      { disc: "constitucional", unidade: "Administração pública (arts. 37 a 41)", itens: ["2"], questoes: 154, faixa: "P", esperado: 2.32, prova2022: 4 },
+      { disc: "administrativo", unidade: "Agentes públicos e Lei 8.112/1990", itens: ["4"], questoes: 661, faixa: "P", esperado: 2.53, prova2022: 1 },
+      { disc: "administrativo", unidade: "Organização administrativa", itens: ["3"], questoes: 326, faixa: "A", esperado: 1.37, prova2022: 1 },
+      { disc: "administrativo", unidade: "Controle e responsabilidade civil do Estado", itens: ["8"], questoes: 234, faixa: "A", esperado: 1.31, prova2022: 2 },
+      { disc: "administrativo", unidade: "Atos administrativos", itens: ["6"], questoes: 301, faixa: "A", esperado: 1.29, prova2022: 1 },
+      { disc: "administrativo", unidade: "Poderes administrativos", itens: ["5"], questoes: 201, faixa: "A", esperado: 0.94, prova2022: 1 },
+      { disc: "administrativo", unidade: "Lei 9.784/1999", itens: ["9"], questoes: 189, faixa: "A", esperado: 0.9, prova2022: 1 },
+      { disc: "administrativo", unidade: "Conceito, fontes e princípios", itens: ["2"], questoes: 147, faixa: "A", esperado: 0.76, prova2022: 1 },
+      { disc: "administrativo", unidade: "Serviços públicos", itens: ["7"], questoes: 118, faixa: "A", esperado: 0.66, prova2022: 1 },
+      { disc: "informatica", unidade: "Editores de texto, planilhas e apresentações", itens: ["3"], questoes: 85, faixa: "A", esperado: 1.33, prova2022: 1 },
+      { disc: "informatica", unidade: "Segurança da informação", itens: ["6"], questoes: 69, faixa: "A", esperado: 1.12, prova2022: 1 },
+      { disc: "informatica", unidade: "Sistemas operacionais (Windows)", itens: ["4"], questoes: 55, faixa: "A", esperado: 0.95, prova2022: 1 },
+      { disc: "informatica", unidade: "Navegação e correio eletrônico", itens: ["5"], questoes: 44, faixa: "A", esperado: 0.81, prova2022: 1 },
+      { disc: "informatica", unidade: "Internet, intranet e redes", itens: ["1"], questoes: 31, faixa: "A", esperado: 0.64, prova2022: 1 },
+      { disc: "raciocinio", unidade: "Lógica proposicional (tabela-verdade, equivalências, argumentação)", itens: ["1"], questoes: 382, faixa: "P", esperado: 2.96, prova2022: 2 },
+      { disc: "raciocinio", unidade: "Porcentagem", itens: ["4"], questoes: 167, faixa: "A", esperado: 1.32, prova2022: 1 },
+      { disc: "especificos", unidade: "Plano de Benefícios (aposentadorias, auxílios, pensão, salário-maternidade etc.)", itens: ["9"], questoes: 305, faixa: "P", esperado: 21.63, prova2022: 3 },
+      { disc: "especificos", unidade: "Princípios e organização da Seguridade Social", itens: ["1.3"], questoes: 45, faixa: "P", esperado: 4.83, prova2022: 7 },
+      { disc: "especificos", unidade: "IN PRES/INSS 128/2022", itens: ["21"], questoes: 56, faixa: "P", esperado: 4.58, prova2022: 3 },
+      { disc: "especificos", unidade: "Segurados: empregado, doméstico, contribuinte individual, avulso e especial", itens: ["3.3"], questoes: 40, faixa: "P", esperado: 2.99, prova2022: 1 },
+      { disc: "especificos", unidade: "LC 142/2013 (aposentadoria da pessoa com deficiência)", itens: ["17"], questoes: 21, faixa: "P", esperado: 2.69, prova2022: 5 },
+      { disc: "especificos", unidade: "Contagem recíproca e RPPS", itens: ["15.2"], questoes: 35, faixa: "P", esperado: 2.65, prova2022: 1 },
+      { disc: "especificos", unidade: "BPC", itens: ["14.1"], questoes: 18, faixa: "P", esperado: 1.98, prova2022: 3 },
+      { disc: "especificos", unidade: "LOAS (Lei 8.742/1993)", itens: ["14.3"], questoes: 21, faixa: "P", esperado: 1.94, prova2022: 2 },
+      { disc: "especificos", unidade: "Seguro-desemprego do pescador artesanal (defeso)", itens: ["13"], questoes: 9, faixa: "P", esperado: 1.87, prova2022: 5 },
+      { disc: "especificos", unidade: "Receitas das contribuições sociais", itens: ["5.2"], questoes: 9, faixa: "P", esperado: 1.62, prova2022: 4 },
+      { disc: "especificos", unidade: "Decadência e prescrição", itens: ["6"], questoes: 16, faixa: "A", esperado: 1.35, prova2022: 1 },
+      { disc: "especificos", unidade: "Filiação e inscrição", itens: ["3.2"], questoes: 16, faixa: "A", esperado: 1.35, prova2022: 1 },
+      { disc: "especificos", unidade: "Crimes contra a seguridade social", itens: ["7"], questoes: 12, faixa: "A", esperado: 1.32, prova2022: 2 },
+      { disc: "especificos", unidade: "Empresa e empregador doméstico", itens: ["4"], questoes: 8, faixa: "A", esperado: 1.3, prova2022: 3 },
+      { disc: "especificos", unidade: "Segurado facultativo: conceito, características, filiação e inscrição", itens: ["3.4"], questoes: 10, faixa: "A", esperado: 1.18, prova2022: 2 },
+      { disc: "especificos", unidade: "Manutenção, perda e restabelecimento da qualidade de segurado", itens: ["10"], questoes: 13, faixa: "A", esperado: 1.14, prova2022: 1 },
+      { disc: "especificos", unidade: "Segurados obrigatórios", itens: ["3.1"], questoes: 6, faixa: "A", esperado: 0.91, prova2022: 2 },
+      { disc: "especificos", unidade: "Recurso das decisões administrativas", itens: ["8"], questoes: 9, faixa: "A", esperado: 0.87, prova2022: 1 },
+      { disc: "especificos", unidade: "Receitas da União", itens: ["5.1"], questoes: 12, faixa: "A", esperado: 0.82, prova2022: 0 },
+      { disc: "especificos", unidade: "Vigência, hierarquia, interpretação e integração", itens: ["2.2.1"], questoes: 4, faixa: "A", esperado: 0.77, prova2022: 2 },
+      { disc: "especificos", unidade: "Serviço social", itens: ["11.1","11.2"], questoes: 15, faixa: "P", esperado: 1.53, prova2022: 2 },
+      { disc: "especificos", unidade: "Compensação previdenciária", itens: ["15.3"], questoes: 0, faixa: "A", esperado: 0.75, prova2022: 3 },
+      { disc: "especificos", unidade: "Pensão especial – Síndrome de Talidomida – Lei nº 7.070/1982 e suas alterações", itens: ["12.1"], questoes: 7, faixa: "A", esperado: 0.73, prova2022: 1 },
+      { disc: "especificos", unidade: "Aposentadoria e pensão excepcional ao anistiado político – Lei nº 10.559/2002 e suas alter", itens: ["12.6"], questoes: 6, faixa: "A", esperado: 0.66, prova2022: 1 },
+      { disc: "especificos", unidade: "Origem e evolução legislativa no Brasil", itens: ["1.1"], questoes: 9, faixa: "A", esperado: 0.62, prova2022: 0 },
+      { disc: "especificos", unidade: "Decreto nº 6.214/2007", itens: ["14.5"], questoes: 9, faixa: "A", esperado: 0.62, prova2022: 0 },
+      { disc: "especificos", unidade: "Salário de contribuição", itens: ["5.3.1","5.3.2","5.3.3","5.3.4","5.3.5"], questoes: 21, faixa: "P", esperado: 2.69, prova2022: 5 },
+      { disc: "especificos", unidade: "Arrecadação e recolhimento", itens: ["5.4.1","5.4.2","5.4.3","5.4.4"], questoes: 15, faixa: "P", esperado: 1.78, prova2022: 3 }
+    ]
+  },
+
+  // Plano tático: fases por dias antes da prova (as datas seguem a data da prova). Detalhes e justificativas: PLANO-TATICO.md e analise/RELATORIO-HISTORICO.md.
+  planoTatico: {
+    titulo: 'Plano tático até a prova',
+    fases: [
+      { nome: 'Fase 1 · Base de alto rendimento', deDiasAntes: 125, ateDiasAntes: 78,
+        foco: 'Primeira passada nos 28 tópicos de prioridade máxima (P): são 69% dos itens esperados da prova.',
+        tarefas: [
+          'Específicos, bloco 1: Plano de Benefícios (tópico 9), nesta ordem: acidente de trabalho, aposentadoria programada, aposentadoria especial, pensão por morte, incapacidade permanente, auxílio por incapacidade temporária, carência, auxílio-acidente.',
+          'Específicos, bloco 2: financiamento e custeio (5.2, 5.3 e 5.4), princípios da Seguridade (1.3) e os segurados obrigatórios (3.3).',
+          'Específicos, bloco 3: normas e programas mais cobrados: IN PRES/INSS 128/2022 (21), LC 142/2013 (17), BPC/LOAS (14.1 e 14.3), seguro-defeso (13), contagem recíproca (15.2) e serviço social e reabilitação (11).',
+          'Ética: os decretos 1.171/1994 e 6.029/2007 inteiros. São 6 itens com retorno rápido.',
+          'Constitucional: direitos e garantias fundamentais (art. 5º) e Administração Pública (arts. 37 a 41).',
+          'Administrativo: agentes públicos e Lei 8.112/1990 (provimento e regime disciplinar). Português: interpretação de textos e classes de palavras. Raciocínio: lógica proposicional.',
+          'Meta da fase: terminar a primeira passada nos tópicos P e lançar os erros no Caderno de Erros.'
+        ] },
+      { nome: 'Fase 2 · Cobertura e segunda passada', deDiasAntes: 77, ateDiasAntes: 36,
+        foco: 'Cobrir os 32 tópicos de prioridade A (26% dos itens esperados) e voltar aos P com questões.',
+        tarefas: [
+          'Específicos: demais segurados (3.1, 3.2, 3.4), empresa (4), decadência e prescrição (6), crimes (7), recursos (8), qualidade de segurado (10), receitas da União (5.1), vigência das normas (2.2.1), compensação previdenciária (15.3), pensões especiais (12.1 e 12.6), origem da Seguridade (1.1) e Decreto 6.214/2007 (14.5).',
+          'Administrativo: organização administrativa, controle e responsabilidade civil, atos, poderes, Lei 9.784/1999, princípios e serviços públicos.',
+          'Informática: editores, segurança, Windows, navegação e internet. Raciocínio: porcentagem.',
+          'Português: pontuação, significação das palavras, sintaxe, tipologia e (se sobrar tempo) concordância e redação oficial.',
+          'Tópicos sem marca (EC 103/2019, crase, ortografia, tautologia, conjuntos e demais pensões especiais): leitura rápida. A EC 103/2019 caiu em 2 itens em 2022.',
+          'Segunda passada nos tópicos P, só com questões, e revisões agendadas pelo app.'
+        ] },
+      { nome: 'Fase 3 · Simulados e correção', deDiasAntes: 35, ateDiasAntes: 8,
+        foco: 'Treinar a prova inteira e corrigir o que o simulado mostrar.',
+        tarefas: [
+          'Um simulado completo por semana (120 itens, 3h30), no horário da prova, registrando certos e errados por disciplina.',
+          'Depois de cada simulado: abrir "Depois do simulado", adequar o ciclo e lançar cada erro no Caderno de Erros com o motivo.',
+          'Meta da semana = média das 3 últimas semanas. Se cair em alguma disciplina, reforce-a na semana seguinte.',
+          'Treinar a regra do certo/errado: só marcar quando a chance de acerto passar de 50%.'
+        ] },
+      { nome: 'Fase 4 · Revisão final', deDiasAntes: 7, ateDiasAntes: 0,
+        foco: 'Sem conteúdo novo: revisar, consolidar e descansar.',
+        tarefas: [
+          'Rever o Caderno de Erros, os tópicos P e as normas mais cobradas (IN 128/2022, LC 142/2013, decretos de ética).',
+          'Dois simulados curtos para manter o ritmo: P1 (50 itens) e P2 (70 itens).',
+          'Conferir as metas pessoais acima dos mínimos: P1 ≥ 10, P2 ≥ 21 e total ≥ 36 pontos líquidos.',
+          'Nos 2 últimos dias, só revisão leve e sono em dia.'
+        ] }
+    ],
+    regras: [
+      'Cada item errado anula um certo: marque só quando a chance de acerto for maior que 50%; abaixo disso, deixe em branco.',
+      'Os mínimos eliminatórios são P1 ≥ 10, P2 ≥ 21 e total ≥ 36 em pontos líquidos. Mire bem acima, para ter folga.',
+      'São 3h30 para 120 itens (cerca de 1min45 por item). Reserve 20 minutos para conferir a folha de respostas.',
+      'Específicos vale 58% da prova: comece por onde você rende mais e volte para o resto com o tempo que sobrar.',
+      'Atenção a palavras absolutas nos itens ("sempre", "somente", "em hipótese alguma"): em lei seca costumam indicar item errado.'
+    ],
+    rotinaSemanal: [
+      { dia: 'Segunda', foco: 'Específicos: teoria do bloco da semana.' },
+      { dia: 'Terça', foco: 'Específicos: questões certo/errado do bloco e revisão do que errou.' },
+      { dia: 'Quarta', foco: 'Português (interpretação e classes de palavras) e Ética.' },
+      { dia: 'Quinta', foco: 'Direito Constitucional e Direito Administrativo.' },
+      { dia: 'Sexta', foco: 'Informática e Raciocínio Lógico.' },
+      { dia: 'Sábado', foco: 'Questões mistas ou simulado (a partir da Fase 3) e Caderno de Erros.' },
+      { dia: 'Domingo', foco: 'Descanso. Se quiser, 30 minutos de revisão leve.' }
     ]
   },
 
