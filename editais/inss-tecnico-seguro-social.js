@@ -249,8 +249,11 @@
     ]
   },
 
-  // Metas: sem "meta" fixa por disciplina, a meta semanal = média das últimas 3 semanas de simulados + 5% das questões.
-  metaSemanal: { semanas: 3, ganho: 0.05 },
+  // Pontuação líquida (item 8.13.2): certo +1, errado −1, em branco ou dupla marcação 0. O simulado registra certos e errados.
+  pontuacao: { erroDesconta: true },
+
+  // Metas: sem "meta" fixa por disciplina, a meta semanal = média das últimas 3 semanas de simulados (nota líquida), sem acréscimo.
+  metaSemanal: { semanas: 3, ganho: 0 },
   depoisSimulado: { regras: [] },
 
   // Frases: versículos de força, ânimo e inspiração (Almeida Revista e Atualizada, ARA)

@@ -63,7 +63,8 @@ test('conteúdo de P2 (item 14.2.3): 23 tópicos principais, numerados 1 a 23', 
 test('data da prova provisória: ~4 meses, com selo até a data oficial ser informada', () => {
   assert.equal(cfg.dataProvaPadrao, '2027-04-04'); assert.equal(cfg.dataProvisoria, true);
   assert.equal(cfg.saudacao, 'Janaina');
-  assert.deepEqual(JSON.parse(JSON.stringify(cfg.metaSemanal)), { semanas: 3, ganho: 0.05 });
+  assert.deepEqual(JSON.parse(JSON.stringify(cfg.metaSemanal)), { semanas: 3, ganho: 0 });   // média pura das 3 últimas semanas
+  assert.equal(cfg.pontuacao.erroDesconta, true);
   assert.ok(cfg.disciplinas.every(d => d.meta === undefined));
 });
 
@@ -151,6 +152,24 @@ test('plano: os níveis de 0 a 4 + a incidência de 2022 marcam 64 tópicos, e o
     const total = Object.values(e.horas).reduce((a, b) => a + b, 0);
     assert.ok(e.horas.especificos / total > 0.4, `P2 deveria receber a maior parte das horas (recebeu ${(e.horas.especificos / total * 100).toFixed(0)}%)`);
     assert.ok(e.horas.especificos > e.horas.portugues);
+    assert.deepEqual(r.erros, []);
+  } finally { await r.fechar(); }
+});
+
+test('pontuação líquida no INSS: simulado com certos e errados, mínimos conferidos em pontos líquidos', async () => {
+  const r = await A.abrir(T.browser, T.base, { edital: ID, altura: 900 });
+  try {
+    await r.pagina.locator('#sm-novo').click();
+    assert.equal(await r.pagina.locator('#sm-form [data-sme]').count(), 7);
+    // P1: português 14 (10 certos, 2 errados = 8), ética 6 (4/1 = 3), constitucional 10 (6/2 = 4), administrativo 10 (5/3 = 2), informática 5 (3/1 = 2), raciocínio 5 (2/2 = 0) -> 19
+    const dados = { portugues: [10, 2], etica: [4, 1], constitucional: [6, 2], administrativo: [5, 3], informatica: [3, 1], raciocinio: [2, 2], especificos: [40, 25] };   // P2: 40 - 25 = 15
+    for (const [id, [c, e]] of Object.entries(dados)) { await r.pagina.fill(`[data-sm="${id}"]`, String(c)); await r.pagina.fill(`[data-sme="${id}"]`, String(e)); }
+    await r.pagina.locator('#sm-form button[type=submit]').click();
+    const R = await r.pagina.evaluate(() => { const x = calcularEliminacao(), s = resumoSimulado(simulados[0]); return { p1: [x.blocos[0].minimo, x.blocos[0].status, x.blocos[0].pct * x.blocos[0].pontos], p2: [x.blocos[1].minimo, x.blocos[1].status, x.blocos[1].pct * x.blocos[1].pontos], tot: [x.total.minimo, x.total.status], liquido: s.total }; });
+    assert.equal(R.p1[0], 10); assert.equal(R.p1[1], 'ok'); assert.ok(Math.abs(R.p1[2] - 19) < 1e-9);   // 19 >= 10
+    assert.equal(R.p2[0], 21); assert.equal(R.p2[1], 'abaixo');                                         // 15 < 21: eliminaria
+    assert.equal(R.tot[0], 36); assert.equal(R.tot[1], 'abaixo');                                        // 34 < 36
+    assert.equal(R.liquido, 34);
     assert.deepEqual(r.erros, []);
   } finally { await r.fechar(); }
 });
