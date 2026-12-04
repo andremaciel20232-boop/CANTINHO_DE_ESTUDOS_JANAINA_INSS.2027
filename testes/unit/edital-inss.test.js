@@ -1,0 +1,118 @@
+'use strict';
+// Confere a configuração do INSS (Técnico do Seguro Social, nível médio, Cebraspe) contra o edital de base (Edital nº 1 – INSS, de 12/09/2022).
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('path');
+const fs = require('fs');
+const vm = require('vm');
+const A = require('../apoio.js');
+const RAIZ = path.resolve(__dirname, '../..');
+const ID = 'inss-tecnico-seguro-social';
+
+const J = {}; J.window = J; J.globalThis = J; vm.createContext(J);
+for (const f of ['editais/padroes.js', 'motor/validar-edital.js', `editais/${ID}.js`]) vm.runInContext(fs.readFileSync(path.join(RAIZ, f), 'utf8'), J);
+const cfg = J.EDITAIS[ID];
+const porId = id => cfg.disciplinas.find(d => d.id === id);
+
+test('a configuração é válida e sem avisos', () => {
+  assert.deepEqual(Array.from(J.MODELO_validarEdital(cfg, ID)), []);
+  assert.deepEqual(Array.from(J.MODELO_avisosEdital(cfg)), []);
+});
+
+test('provas (item 8.3 e 7.1): 120 pontos; P1 com 50 itens e P2 com 70 itens', () => {
+  const p1 = cfg.blocos[0].discs.reduce((a, id) => a + porId(id).questoes * porId(id).pontosPorQuestao, 0);
+  const p2 = cfg.blocos[1].discs.reduce((a, id) => a + porId(id).questoes * porId(id).pontosPorQuestao, 0);
+  assert.equal(p1, 50); assert.equal(p2, 70);
+  assert.equal(p1 + p2, 120);
+  assert.deepEqual(Array.from(cfg.blocos.map(b => b.discs.length)), [6, 1]);
+});
+
+test('mínimos de eliminação (item 8.13.4): P1 = 10, P2 = 21 e total = 36 pontos', () => {
+  assert.equal(cfg.blocos[0].minimoPontos, 10);
+  assert.equal(cfg.blocos[1].minimoPontos, 21);
+  assert.equal(cfg.eliminacao.minimoTotalPontos, 36);
+  assert.equal(cfg.eliminacao.zerarElimina, false);   // o edital não elimina por zerar uma área; só pelos três mínimos
+});
+
+test('conteúdo de P1 (item 14.2.2): Português 12, Ética 1, Constitucional 2, Administrativo 9, Informática 6, Raciocínio 4', () => {
+  const topos = id => porId(id).linhas.filter(l => /^1 /.test(l)).length;
+  assert.equal(topos('portugues'), 12); assert.equal(topos('etica'), 1); assert.equal(topos('constitucional'), 2);
+  assert.equal(topos('administrativo'), 9); assert.equal(topos('informatica'), 6); assert.equal(topos('raciocinio'), 4);
+});
+
+test('conteúdo de P2 (item 14.2.3): 23 tópicos principais, numerados 1 a 23', () => {
+  const principais = Array.from(porId('especificos').linhas.filter(l => /^1 /.test(l)).map(l => Number(/^1 (\d+)\./.exec(l)[1])));
+  assert.deepEqual(principais, Array.from({ length: 23 }, (_, i) => i + 1));
+});
+
+test('data da prova provisória: ~4 meses, com selo até a data oficial ser informada', () => {
+  assert.equal(cfg.dataProvaPadrao, '2027-04-04'); assert.equal(cfg.dataProvisoria, true);
+  assert.equal(cfg.saudacao, 'Janaina');
+  assert.deepEqual(JSON.parse(JSON.stringify(cfg.metaSemanal)), { semanas: 3, ganho: 0.05 });
+  assert.ok(cfg.disciplinas.every(d => d.meta === undefined));
+});
+
+test('frases: versículos de força, ânimo e inspiração, cada um com referência', () => {
+  assert.ok(cfg.frases.length >= 20);
+  assert.ok(cfg.frases.every(f => /^"/.test(f.texto) && /\d/.test(f.ref) && f.ref.length > 3));
+  assert.match(cfg.fraseHeroi, /Filipenses 4:13/);
+});
+
+test('imagens: as 6 enviadas existem, são JPEG sem metadados de câmera (EXIF) e estão citadas', () => {
+  const arqs = [cfg.imagens.perfil, cfg.imagens.banner, cfg.imagens.fundoCabecalho, ...cfg.imagens.mural];
+  assert.equal(arqs.length, 7);
+  for (const a of arqs) {
+    const buf = fs.readFileSync(path.join(RAIZ, a));
+    assert.ok(buf.length > 1000, a);
+    assert.ok(!buf.includes(Buffer.from('Exif\0\0')), a + ' tem EXIF');
+  }
+  assert.equal(cfg.imagens.perfilTipo, 'logo');
+});
+
+let T;
+before(async () => { T = await A.iniciarTeste(); });
+after(async () => { await T.fim(); });
+
+test('a central abre com o nome da cliente, a data provisória e sem erros', async () => {
+  const r = await A.abrir(T.browser, T.base, { edital: ID, altura: 900 });
+  try {
+    assert.equal(await r.pagina.locator('#hr-ola').textContent(), 'Olá, Janaina.');
+    assert.equal(await r.pagina.locator('#lat-titulo').textContent(), 'Cantinho de Estudos');
+    assert.match(await r.pagina.locator('#hr-prova-txt').textContent(), /04\/04\/2027 · provisória/);
+    assert.equal(await r.pagina.locator('#hr-frase').textContent(), cfg.fraseHeroi);
+    assert.equal(await r.pagina.locator('#hr-dica, #hr-prova-dica').first().isVisible(), false);
+    assert.equal(await r.pagina.evaluate(() => document.getElementById('hr-prova-dica').hidden), false);
+    assert.deepEqual(r.erros, []); assert.deepEqual(r.falhas, []);
+    assert.match(await r.pagina.locator('#hr-topicos').textContent(), /0 de 101 tópicos/);
+  } finally { await r.fechar(); }
+});
+
+test('salvar a data oficial tira o selo "provisória"', async () => {
+  const r = await A.abrir(T.browser, T.base, { edital: ID });
+  try {
+    await r.pagina.evaluate(() => { document.getElementById('hr-prova-in').value = '2027-05-16'; salvarDataProva({ preventDefault() {} }); });
+    assert.match(await r.pagina.locator('#hr-prova-txt').textContent(), /16\/05\/2027/);
+    assert.doesNotMatch(await r.pagina.locator('#hr-prova-txt').textContent(), /provisória/);
+  } finally { await r.fechar(); }
+});
+
+test('alerta de eliminação mostra os três mínimos em pontos', async () => {
+  const r = await A.abrir(T.browser, T.base, { edital: ID });
+  try {
+    await r.pagina.evaluate(() => { simulados.push({ id: 'a', rotulo: 'S1', data: '2026-11-30', acertos: {} }); salvarTudo(); });
+    await r.pagina.locator('#el-chave').click();
+    const txt = await r.pagina.locator('#el-corpo').innerText();
+    assert.match(txt, /[Mm]ínimo 10 de 50 pts/); assert.match(txt, /[Mm]ínimo 21 de 70 pts/); assert.match(txt, /[Mm]ínimo 36 de 120 pts/);
+    assert.doesNotMatch(txt, /zerad/i);
+  } finally { await r.fechar(); }
+});
+
+test('Edital Verticalizado: 101 linhas, na ordem da configuração', async () => {
+  const r = await A.abrir(T.browser, T.base, { edital: ID, altura: 900 });
+  try {
+    await r.pagina.evaluate(() => { navigate('edital'); expandirTodosEdital(); });
+    const n = await r.pagina.evaluate(() => { let t = 0; meusDados.forEach(d => percorrerNos(d.topicos, () => t++)); return t; });
+    assert.equal(n, 101);
+    assert.deepEqual(r.erros, []);
+  } finally { await r.fechar(); }
+});
