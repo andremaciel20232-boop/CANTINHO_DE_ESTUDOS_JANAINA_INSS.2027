@@ -43,6 +43,16 @@ R['portugues'] = {
 assert sum(R['portugues'].values()) == L8[0]['q'], (sum(R['portugues'].values()), L8[0]['q'])
 R['portugues_redacao_oficial_12'] = ler(7)[0]['q']    # 458, planilha própria (Manual de Redação)
 
+
+# ---------------- Português: histórico do cargo (planilha p10: só Técnico do Seguro Social, ~71 itens; provavelmente inclui a prova de 2022)
+L10 = ler(10)
+def c10(c): return next(x['q'] for x in L10 if x['cod'] == c and x['nome'] != '')
+R['portugues_cargo'] = {'1': c10('10') + c10('08') + c10('12') + c10('13'), '2': c10('11'), '3': c10('01'), '4': 0, '5': c10('02') + c10('09'), '6': por_nome(L10, 'Crase'),
+    '7': c10('04'), '8': c10('05'), '9': c10('07'), '10': por_nome(L10, 'Regência Nominal e Verbal'), '11': c10('03')}
+assert sum(R['portugues_cargo'].values()) == L10[0]['q'], (sum(R['portugues_cargo'].values()), L10[0]['q'])
+OBS['portugues_p8_igual_p9'] = (len(L8) == len(L9) and not dif)
+OBS['portugues_cargo_itens'] = L10[0]['q']
+
 # ---------------- Ética
 L3 = ler(3); R['etica'] = {'1': L3[0]['q'], '_decreto_1171': L3[1]['q'], '_decreto_6029': L3[2]['q']}
 

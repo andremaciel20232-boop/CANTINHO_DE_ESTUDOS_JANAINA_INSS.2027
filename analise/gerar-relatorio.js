@@ -20,7 +20,7 @@ Cruzamento das planilhas do histórico estatístico da banca (nível médio, cer
 
 ## 1. Cuidados com os dados
 
-- **As duas planilhas de Língua Portuguesa têm números idênticos** (8.243 itens, linha a linha); só o título muda. Portanto não há como separar "todos os cargos de nível médio" de "só o cargo". Usei como histórico geral da banca.
+- **Língua Portuguesa tem duas fontes:** o histórico geral da banca em nível médio (8.243 itens) e o histórico só do cargo de Técnico do Seguro Social (**71 itens**, cerca de cinco provas, que provavelmente inclui a de 2022). A primeira planilha do cargo veio duplicada da geral e foi substituída pela correta.
 - **Específicos:** a planilha traz 829 itens: 767 mapeados aos tópicos do edital e 62 fora do mapa (ações previdenciárias 39, sem classificação 12, atualidades 8, previdência complementar 2, conselhos setoriais 1). Os 62 não entraram na priorização.
 - **Informática:** o histórico é de Word, Excel e PowerPoint (Microsoft). O edital cita LibreOffice. Estude os conceitos de editor de texto, planilha e apresentação de forma geral, com atenção aos nomes dos recursos nos dois pacotes.
 - **Redação Oficial** (458 itens) está em planilha própria e foi somada ao tópico 12 de Português.
@@ -31,6 +31,7 @@ Cruzamento das planilhas do histórico estatístico da banca (nível médio, cer
 
 - Participação histórica de cada tópico na sua disciplina; participação do tópico na prova de 2022.
 - **Participação combinada = 75% histórico + 25% prova de 2022.** O histórico tem amostra enorme; 2022 é o certame mais recente e do mesmo cargo.
+- **Português:** 60% histórico geral + 40% histórico do cargo (71 itens). Como o histórico do cargo provavelmente já contém a prova de 2022, ela não é somada de novo.
 - **Itens esperados por prova = itens da disciplina na prova (2022) × participação combinada.**
 - Faixa **P** (prioridade máxima): 1,5 item ou mais por prova. **A**: de 0,6 a 1,5. Abaixo disso, sem marca. A faixa vale para o grupo; grupos com vários tópicos finais dividem o esperado por igual.
 
@@ -54,9 +55,10 @@ ${tabela('especificos', 14)}
 ### Língua Portuguesa (14 itens)
 ${tabela('portugues', 8)}
 
-- Histórico: ${top(D.portugues, 7, M.historico.portugues && 8243)}.
+- Histórico geral: ${top(D.portugues, 7, 8243)}.
+- **Histórico do cargo (71 itens):** interpretação de textos 19 (26,8%), coerência e coesão 10, pontuação 8, reescrita de frases 7, classes de palavras 7, semântica 5, sintaxe 3, concordância 3, crase 2, regência 2, tipologia 2. Agrupando como no edital, interpretação, coesão e reescrita são 52% (geral: 58%).
 - **Interpretação de textos domina** (55% combinado): é habilidade, treinada com texto + itens certo/errado, não com decoreba.
-- **2022 cobrou classes de palavras em 4 de 14 itens (28,6%)**, contra 8% no histórico: pronomes relativos, conjunções e relações de sentido.
+- **2022 cobrou classes de palavras em 4 de 14 itens (28,6%)**, mas o histórico geral dá 8% e o do cargo 11% (8 de 71): a leitura mais provável é um pico de 2022. O tópico ficou na faixa A, com 1,3 item esperado.
 
 ### Ética no Serviço Público (6 itens)
 - Histórico: ${top(D.etica, 2, 323)}. **Em 2022, metade dos itens (3 de 6) foi sobre as comissões de ética, matéria do Decreto 6.029/2007**, quando o histórico dá só 4,6% a esse decreto. É a disciplina de menor esforço e retorno quase certo: estude os dois decretos inteiros.
@@ -84,7 +86,7 @@ ${tabela('raciocinio', 4)}
 
 ## 5. Sinais de divergência entre 2022 e o histórico
 
-- **Em alta em 2022:** classes de palavras (Português), Administração Pública (Constitucional), LC 142/2013, seguro-defeso, receitas das contribuições, empresa/empregador doméstico, salário de contribuição, arrecadação, compensação previdenciária, EC 103/2019, Decreto 6.029/2007 (Ética).
+- **Em alta em 2022:** classes de palavras (Português; o histórico do cargo não confirma a alta), Administração Pública (Constitucional), LC 142/2013, seguro-defeso, receitas das contribuições, empresa/empregador doméstico, salário de contribuição, arrecadação, compensação previdenciária, EC 103/2019, Decreto 6.029/2007 (Ética).
 - **Esperado pelo histórico e ausente em 2022:** receitas da União (financiamento constitucional).
 - **Leitura:** a banca pode ter mudado o foco, ou 2022 foi só uma variação de amostra. Como o edital novo deve manter as mesmas cobranças, a classificação usa os dois sinais (75/25), e o plano tático cobre as duas pontas.
 
@@ -92,7 +94,7 @@ ${tabela('raciocinio', 4)}
 
 - Uma prova de 2022 é pouco para tendência; mais provas do cargo melhoram a estimativa. Se enviar outras provas, o método é reaplicado com um comando.
 - Os itens esperados são estimativas de distribuição, não previsão de questão.
-- O histórico mistura cargos de nível médio; o cargo de Técnico do Seguro Social pode ter perfil próprio de Específicos que a planilha não separa.
+- O histórico do cargo existe só para Português; nas demais disciplinas o histórico mistura cargos de nível médio e o Técnico do Seguro Social pode ter perfil próprio que as planilhas não separam.
 `;
 fs.writeFileSync(path.join(__dirname, 'RELATORIO-HISTORICO.md'), md);
 console.log('analise/RELATORIO-HISTORICO.md gerado', md.length, 'caracteres');

@@ -50,7 +50,7 @@ ${unidades.map(u => `      { disc: ${q(u.disc)}, unidade: ${q(u.unidade)}, itens
   },
 
 `;
-const a = src.indexOf('  // Plano estratégico:'), b = src.indexOf('  // Pontuação líquida (item 8.13.2)');
+const a = src.indexOf('  // Plano estratégico:'), b = [src.indexOf('  // Plano tático:'), src.indexOf('  // Pontuação líquida (item 8.13.2)')].filter(x => x > 0)[0];   // o plano tático (fases) não é gerado: fica como está
 if (a < 0 || b < 0) throw new Error('marcadores não achados');
 fs.writeFileSync(arq, src.slice(0, a) + planoTxt + src.slice(b));
 console.log('plano e incidência atualizados:', Object.values(itens).reduce((s, o) => s + Object.keys(o).length, 0), 'tópicos marcados;', unidades.length, 'unidades');

@@ -17,7 +17,7 @@ Base do conteúdo e das regras: Edital nº 1 – INSS, de 12/09/2022.
 ## Pendências (para confirmar)
 
 1. **Edital novo.** Quando for publicado, atualize conteúdos, itens por disciplina, mínimos e a data da prova, e rode `node analise/aplicar-no-edital.js`.
-2. **Mais provas do cargo.** Só há uma prova (2022) para o cargo; as duas planilhas de Português do histórico vieram idênticas. Mais provas melhoram a priorização.
+2. **Mais provas e histórico do cargo.** Só há uma prova (2022) e o histórico do cargo existe só para Português (71 itens). Histórico do cargo para as outras disciplinas melhora a priorização.
 
 ## Como o ambiente conta os pontos (item 8.13.2 do edital)
 

@@ -196,7 +196,7 @@
     versao: 2,
     horasSemana: [0, 2, 2, 2, 2, 2, 2],
     itens: {
-      portugues: { "1": "P", "2": "A", "5": "P", "7": "A", "8": "A", "11": "A" },
+      portugues: { "1": "P", "5": "A", "7": "A", "8": "A", "11": "A" },
       etica: { "1": "P" },
       constitucional: { "1": "P", "2": "P" },
       administrativo: { "2": "A", "3": "A", "4": "P", "5": "A", "6": "A", "7": "A", "8": "A", "9": "A" },
@@ -214,12 +214,11 @@
     fonte: 'Histórico estatístico da banca (nível médio, certo/errado) nos tópicos do edital do INSS + prova de Técnico do Seguro Social de 2022',
     atualizadoEm: '2026-12-04',
     unidades: [
-      { disc: "portugues", unidade: "Interpretação de textos, coesão, reescrita e clareza", itens: ["1"], questoes: 4792, faixa: "P", esperado: 7.03, prova2022: 5 },
-      { disc: "portugues", unidade: "Classes de palavras (inclui \"se\", \"como\" e \"que\")", itens: ["5"], questoes: 733, faixa: "P", esperado: 1.88, prova2022: 4 },
-      { disc: "portugues", unidade: "Pontuação", itens: ["8"], questoes: 577, faixa: "A", esperado: 0.95, prova2022: 1 },
-      { disc: "portugues", unidade: "Significação das palavras (semântica)", itens: ["11"], questoes: 512, faixa: "A", esperado: 0.87, prova2022: 1 },
-      { disc: "portugues", unidade: "Sintaxe, vozes e colocação pronominal", itens: ["7"], questoes: 532, faixa: "A", esperado: 0.64, prova2022: 0 },
-      { disc: "portugues", unidade: "Tipologia e gênero textual", itens: ["2"], questoes: 300, faixa: "A", esperado: 0.61, prova2022: 1 },
+      { disc: "portugues", unidade: "Interpretação de textos, coesão, reescrita e clareza", itens: ["1"], questoes: 4792, faixa: "P", esperado: 7.54, prova2022: 5 },
+      { disc: "portugues", unidade: "Classes de palavras (inclui \"se\", \"como\" e \"que\")", itens: ["5"], questoes: 733, faixa: "A", esperado: 1.34, prova2022: 4 },
+      { disc: "portugues", unidade: "Pontuação", itens: ["8"], questoes: 577, faixa: "A", esperado: 1.19, prova2022: 1 },
+      { disc: "portugues", unidade: "Significação das palavras (semântica)", itens: ["11"], questoes: 512, faixa: "A", esperado: 0.89, prova2022: 1 },
+      { disc: "portugues", unidade: "Sintaxe, vozes e colocação pronominal", itens: ["7"], questoes: 532, faixa: "A", esperado: 0.75, prova2022: 0 },
       { disc: "etica", unidade: "Código de Ética (Decreto 1.171/1994) e Sistema de Gestão da Ética (Decreto 6.029/2007)", itens: ["1"], questoes: 323, faixa: "P", esperado: 6, prova2022: 6 },
       { disc: "constitucional", unidade: "Direitos e garantias fundamentais (arts. 5º a 17)", itens: ["1"], questoes: 722, faixa: "P", esperado: 7.68, prova2022: 6 },
       { disc: "constitucional", unidade: "Administração pública (arts. 37 a 41)", itens: ["2"], questoes: 154, faixa: "P", esperado: 2.32, prova2022: 4 },
@@ -274,23 +273,23 @@
     titulo: 'Plano tático até a prova',
     fases: [
       { nome: 'Fase 1 · Base de alto rendimento', deDiasAntes: 125, ateDiasAntes: 78,
-        foco: 'Primeira passada nos 28 tópicos de prioridade máxima (P): são 69% dos itens esperados da prova.',
+        foco: 'Primeira passada nos 27 tópicos de prioridade máxima (P): são 68% dos itens esperados da prova.',
         tarefas: [
           'Específicos, bloco 1: Plano de Benefícios (tópico 9), nesta ordem: acidente de trabalho, aposentadoria programada, aposentadoria especial, pensão por morte, incapacidade permanente, auxílio por incapacidade temporária, carência, auxílio-acidente.',
           'Específicos, bloco 2: financiamento e custeio (5.2, 5.3 e 5.4), princípios da Seguridade (1.3) e os segurados obrigatórios (3.3).',
           'Específicos, bloco 3: normas e programas mais cobrados: IN PRES/INSS 128/2022 (21), LC 142/2013 (17), BPC/LOAS (14.1 e 14.3), seguro-defeso (13), contagem recíproca (15.2) e serviço social e reabilitação (11).',
           'Ética: os decretos 1.171/1994 e 6.029/2007 inteiros. São 6 itens com retorno rápido.',
           'Constitucional: direitos e garantias fundamentais (art. 5º) e Administração Pública (arts. 37 a 41).',
-          'Administrativo: agentes públicos e Lei 8.112/1990 (provimento e regime disciplinar). Português: interpretação de textos e classes de palavras. Raciocínio: lógica proposicional.',
+          'Administrativo: agentes públicos e Lei 8.112/1990 (provimento e regime disciplinar). Português: interpretação de textos (coesão, reescrita de frases). Raciocínio: lógica proposicional.',
           'Meta da fase: terminar a primeira passada nos tópicos P e lançar os erros no Caderno de Erros.'
         ] },
       { nome: 'Fase 2 · Cobertura e segunda passada', deDiasAntes: 77, ateDiasAntes: 36,
-        foco: 'Cobrir os 32 tópicos de prioridade A (26% dos itens esperados) e voltar aos P com questões.',
+        foco: 'Cobrir os 32 tópicos de prioridade A (27% dos itens esperados) e voltar aos P com questões.',
         tarefas: [
           'Específicos: demais segurados (3.1, 3.2, 3.4), empresa (4), decadência e prescrição (6), crimes (7), recursos (8), qualidade de segurado (10), receitas da União (5.1), vigência das normas (2.2.1), compensação previdenciária (15.3), pensões especiais (12.1 e 12.6), origem da Seguridade (1.1) e Decreto 6.214/2007 (14.5).',
           'Administrativo: organização administrativa, controle e responsabilidade civil, atos, poderes, Lei 9.784/1999, princípios e serviços públicos.',
           'Informática: editores, segurança, Windows, navegação e internet. Raciocínio: porcentagem.',
-          'Português: pontuação, significação das palavras, sintaxe, tipologia e (se sobrar tempo) concordância e redação oficial.',
+          'Português: classes de palavras (conjunções e pronomes relativos), pontuação, significação das palavras, sintaxe e, se sobrar tempo, concordância, tipologia e redação oficial.',
           'Tópicos sem marca (EC 103/2019, crase, ortografia, tautologia, conjuntos e demais pensões especiais): leitura rápida. A EC 103/2019 caiu em 2 itens em 2022.',
           'Segunda passada nos tópicos P, só com questões, e revisões agendadas pelo app.'
         ] },
@@ -321,7 +320,7 @@
     rotinaSemanal: [
       { dia: 'Segunda', foco: 'Específicos: teoria do bloco da semana.' },
       { dia: 'Terça', foco: 'Específicos: questões certo/errado do bloco e revisão do que errou.' },
-      { dia: 'Quarta', foco: 'Português (interpretação e classes de palavras) e Ética.' },
+      { dia: 'Quarta', foco: 'Português (interpretação de textos, depois gramática) e Ética.' },
       { dia: 'Quinta', foco: 'Direito Constitucional e Direito Administrativo.' },
       { dia: 'Sexta', foco: 'Informática e Raciocínio Lógico.' },
       { dia: 'Sábado', foco: 'Questões mistas ou simulado (a partir da Fase 3) e Caderno de Erros.' },
