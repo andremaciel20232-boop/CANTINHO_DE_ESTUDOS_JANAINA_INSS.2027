@@ -17,13 +17,14 @@
   dataProvisoria: true,                   // mostra o selo "provisória" até a data oficial ser informada no Painel
 
   // Provas objetivas (item 8.3): 120 pontos. Cada item vale 1,00 ponto: certo (+1), errado (-1), em branco ou dupla marcação (0) (item 8.13.2).
-  // ATENÇÃO: o edital NÃO informa quantos itens há em cada disciplina. Os números abaixo são PROVISÓRIOS
-  // (somam 50 em P1 e 70 em P2) e precisam ser trocados pela distribuição do último certame.
+  // O edital não informa quantos itens há em cada disciplina. Os números abaixo vêm da PROVA APLICADA em 2022 (Cebraspe, 120 itens):
+  // P1 = 50 (Português 14, Ética 6, Constitucional 10, Administrativo 10, Informática 5, Raciocínio 5) e P2 = 70.
+  // Se o edital novo trouxer outra distribuição, ajuste aqui: é a única edição necessária.
   disciplinas: [
     {
       id: 'portugues', nome: 'Língua Portuguesa', curto: 'Português', cor: '#7c3aed',
       capa: { grad: ['#7c3aed', '#db2777'], icone: 'fa-feather-pointed' },
-      questoes: 10, pontosPorQuestao: 1,     // TODO: quantidade de itens (provisória)
+      questoes: 14, pontosPorQuestao: 1,     // prova 2022: itens 1 a 14
       linhas: [
         '1 1. Compreensão e interpretação de textos.',
         '1 2. Tipologia textual.',
@@ -42,7 +43,7 @@
     {
       id: 'etica', nome: 'Ética no Serviço Público', curto: 'Ética', cor: '#0f766e',
       capa: { grad: ['#10b981', '#0d9488'], icone: 'fa-scale-balanced' },
-      questoes: 5, pontosPorQuestao: 1,      // TODO: provisória
+      questoes: 6, pontosPorQuestao: 1,      // prova 2022: itens 15 a 20
       linhas: [
         '1 1. Código de Ética Profissional do Servidor Público Civil do Poder Executivo Federal: Decreto nº 1.171/1994 e Decreto nº 6.029/2007 e suas alterações.'
       ]
@@ -50,7 +51,7 @@
     {
       id: 'constitucional', nome: 'Noções de Direito Constitucional', curto: 'Constitucional', cor: '#be123c',
       capa: { grad: ['#e11d48', '#9f1239'], icone: 'fa-landmark' },
-      questoes: 5, pontosPorQuestao: 1,      // TODO: provisória
+      questoes: 10, pontosPorQuestao: 1,     // prova 2022: itens 21 a 30
       linhas: [
         '1 1. Direitos e garantias fundamentais: direitos e deveres individuais e coletivos; direito à vida, à liberdade, à igualdade, à segurança e à propriedade; direitos sociais; nacionalidade; cidadania; garantias constitucionais individuais; garantias dos direitos coletivos, sociais e políticos.',
         '1 2. Administração pública (artigos de 37 a 41, capítulo VII, Constituição Federal de 1988).'
@@ -59,7 +60,7 @@
     {
       id: 'administrativo', nome: 'Noções de Direito Administrativo', curto: 'Administrativo', cor: '#7e22ce',
       capa: { grad: ['#a855f7', '#6b21a8'], icone: 'fa-building-columns' },
-      questoes: 10, pontosPorQuestao: 1,     // TODO: provisória
+      questoes: 10, pontosPorQuestao: 1,     // prova 2022: itens 31 a 40
       linhas: [
         '1 1. Estado, governo e administração pública: conceitos, elementos, poderes e organização; natureza, fins e princípios.',
         '1 2. Direito administrativo: conceito, fontes e princípios.',
@@ -75,7 +76,7 @@
     {
       id: 'informatica', nome: 'Noções de Informática', curto: 'Informática', cor: '#0369a1',
       capa: { grad: ['#0ea5e9', '#0369a1'], icone: 'fa-laptop-code' },
-      questoes: 10, pontosPorQuestao: 1,     // TODO: provisória
+      questoes: 5, pontosPorQuestao: 1,      // prova 2022: itens 41 a 45
       linhas: [
         '1 1. Conceitos de Internet e intranet.',
         '1 2. Conceitos básicos e modos de utilização de tecnologias, ferramentas, aplicativos e procedimentos de informática.',
@@ -88,7 +89,7 @@
     {
       id: 'raciocinio', nome: 'Raciocínio Lógico-Matemático', curto: 'Raciocínio', cor: '#4d7c0f',
       capa: { grad: ['#65a30d', '#166534'], icone: 'fa-square-root-variable' },
-      questoes: 10, pontosPorQuestao: 1,     // TODO: provisória
+      questoes: 5, pontosPorQuestao: 1,      // prova 2022: itens 46 a 50
       linhas: [
         '1 1. Conceitos básicos de raciocínio lógico: proposições; valores lógicos das proposições; sentenças abertas; número de linhas da tabela-verdade; conectivos; proposições simples; proposições compostas.',
         '1 2. Tautologia.',
@@ -99,7 +100,7 @@
     {
       id: 'especificos', nome: 'Conhecimentos Específicos', curto: 'Específicos', cor: '#15803d',
       capa: { grad: ['#22c55e', '#14532d'], icone: 'fa-hand-holding-heart' },
-      questoes: 70, pontosPorQuestao: 1,     // 70 itens de P2 (item 7.1 do edital)
+      questoes: 70, pontosPorQuestao: 1,     // 70 itens de P2 (item 7.1 do edital); prova 2022: itens 51 a 120
       linhas: [
         '1 1. Seguridade Social.',
         '2 1.1. Origem e evolução legislativa no Brasil.',
@@ -186,8 +187,67 @@
     zerarElimina: false
   },
 
-  // Plano estratégico: sem classificação de tópicos (banca nova, sem histórico de incidência). O peso das disciplinas vem do nível (0 a 4).
-  plano: { versao: 1, horasSemana: [0, 2, 2, 2, 2, 2, 2], itens: {} },
+  // Plano estratégico: classificação dos tópicos pela PROVA DE 2022 (única prova usada; amostra pequena, tratar como indício).
+  // Regra: tópico cobrado em 3 ou mais itens = P (estrela + peso alto); em 1 ou 2 itens = A (estrela + peso médio); sem itens = sem marca.
+  // O peso de cada DISCIPLINA vem do nível (0 a 4) informado pela cliente, somado ao peso da disciplina na prova (itens x pontos).
+  plano: {
+    versao: 1,
+    horasSemana: [0, 2, 2, 2, 2, 2, 2],
+    itens: {
+      portugues: { '1': 'P', '5': 'P', '2': 'A', '3': 'A', '8': 'A', '9': 'A', '11': 'A' },
+      etica: { '1': 'P' },
+      constitucional: { '1': 'P', '2': 'P' },
+      administrativo: { '1': 'A', '2': 'A', '3': 'A', '4': 'A', '5': 'A', '6': 'A', '7': 'A', '8': 'A', '9': 'A' },
+      informatica: { '1': 'A', '3': 'A', '4': 'A', '5': 'A', '6': 'A' },
+      raciocinio: { '1': 'A', '2': 'A', '3': 'A', '4': 'A' },
+      especificos: {
+        '1.3': 'P', '4': 'P', '5.2': 'P', '9': 'P', '13': 'P', '14.1': 'P', '15.3': 'P', '17': 'P', '21': 'P',
+        '2.2.1': 'A', '3.1': 'A', '3.2': 'A', '3.3': 'A', '3.4': 'A',
+        '5.3.1': 'A', '5.3.2': 'A', '5.3.3': 'A', '5.3.4': 'A', '5.3.5': 'A', '5.4.1': 'A', '5.4.3': 'A', '5.4.4': 'A',
+        '6': 'A', '7': 'A', '8': 'A', '10': 'A', '11.2': 'A',
+        '12.1': 'A', '12.2': 'A', '12.3': 'A', '12.6': 'A', '12.8': 'A',
+        '14.2': 'A', '14.3': 'A', '15.2': 'A', '16': 'A'
+      }
+    }
+  },
+
+  // Histórico de incidência da banca (referência). Prova do concurso INSS 2022 (Cebraspe), 120 itens, classificados à mão por tópico do edital.
+  // Específico da banca e do cargo: não reaproveite em outro concurso.
+  incidencia: {
+    banca: 'Cebraspe',
+    fonte: 'Prova de Técnico do Seguro Social do INSS (2022), 120 itens, classificação manual dos itens por tópico do edital',
+    atualizadoEm: '2026-12-04',
+    unidades: [
+      { disc: 'portugues', unidade: 'Interpretação de textos e coesão', itens: ['1'], questoes: 5, faixa: 'P' },
+      { disc: 'portugues', unidade: 'Classes de palavras (pronomes, conjunções)', itens: ['5'], questoes: 4, faixa: 'P' },
+      { disc: 'portugues', unidade: 'Tipologia, ortografia, pontuação, concordância, significação', itens: ['2', '3', '8', '9', '11'], questoes: 5, faixa: 'A' },
+      { disc: 'etica', unidade: 'Código de Ética do servidor e comissões de ética', itens: ['1'], questoes: 6, faixa: 'P' },
+      { disc: 'constitucional', unidade: 'Direitos e garantias fundamentais, nacionalidade e direitos políticos', itens: ['1'], questoes: 6, faixa: 'P' },
+      { disc: 'constitucional', unidade: 'Administração pública (arts. 37 a 41)', itens: ['2'], questoes: 4, faixa: 'P' },
+      { disc: 'administrativo', unidade: 'Conceitos, fontes, organização, agentes, poderes, atos, serviços, controle e Lei 9.784', itens: ['1', '2', '3', '4', '5', '6', '7', '8', '9'], questoes: 10, faixa: 'A' },
+      { disc: 'informatica', unidade: 'Internet, planilhas, Windows e segurança', itens: ['1', '3', '4', '5', '6'], questoes: 5, faixa: 'A' },
+      { disc: 'raciocinio', unidade: 'Proposições, tautologia, conjuntos e porcentagens', itens: ['1', '2', '3', '4'], questoes: 5, faixa: 'A' },
+      { disc: 'especificos', unidade: 'Princípios e organização da Seguridade Social', itens: ['1.3'], questoes: 7, faixa: 'P' },
+      { disc: 'especificos', unidade: 'Receitas da seguridade: contribuições sociais, multas e clube de futebol', itens: ['5.2'], questoes: 4, faixa: 'P' },
+      { disc: 'especificos', unidade: 'Seguro-desemprego do pescador artesanal (defeso)', itens: ['13'], questoes: 5, faixa: 'P' },
+      { disc: 'especificos', unidade: 'LC 142/2013: aposentadoria da pessoa com deficiência', itens: ['17'], questoes: 5, faixa: 'P' },
+      { disc: 'especificos', unidade: 'LOAS: Benefício de Prestação Continuada (BPC)', itens: ['14.1'], questoes: 3, faixa: 'P' },
+      { disc: 'especificos', unidade: 'Compensação previdenciária entre RGPS e RPPS', itens: ['15.3'], questoes: 3, faixa: 'P' },
+      { disc: 'especificos', unidade: 'Plano de Benefícios (salário-maternidade, aposentadoria por idade, reajuste)', itens: ['9'], questoes: 3, faixa: 'P' },
+      { disc: 'especificos', unidade: 'Empresa e empregador doméstico', itens: ['4'], questoes: 3, faixa: 'P' },
+      { disc: 'especificos', unidade: 'CNIS (IN PRES/INSS 128/2022)', itens: ['21'], questoes: 3, faixa: 'P' },
+      { disc: 'especificos', unidade: 'Salário de contribuição (conceito, parcelas, limites, reajuste)', itens: ['5.3.1', '5.3.2', '5.3.3', '5.3.4', '5.3.5'], questoes: 5, faixa: 'A' },
+      { disc: 'especificos', unidade: 'Arrecadação e recolhimento (competência, prazo, multa)', itens: ['5.4.1', '5.4.3', '5.4.4'], questoes: 3, faixa: 'A' },
+      { disc: 'especificos', unidade: 'LOAS: auxílio-inclusão e assistência social (SUAS)', itens: ['14.2', '14.3'], questoes: 3, faixa: 'A' },
+      { disc: 'especificos', unidade: 'Contagem recíproca (CTC)', itens: ['15.2'], questoes: 1, faixa: 'A' },
+      { disc: 'especificos', unidade: 'Segurados do RGPS: obrigatórios, filiação, especial, facultativo', itens: ['3.1', '3.2', '3.3', '3.4'], questoes: 6, faixa: 'A' },
+      { disc: 'especificos', unidade: 'Pensões especiais (legislações especiais)', itens: ['12.1', '12.2', '12.3', '12.6', '12.8'], questoes: 5, faixa: 'A' },
+      { disc: 'especificos', unidade: 'Legislação previdenciária: territorialidade e vigência', itens: ['2.2.1'], questoes: 2, faixa: 'A' },
+      { disc: 'especificos', unidade: 'Crimes, decadência/prescrição e recursos administrativos', itens: ['6', '7', '8'], questoes: 4, faixa: 'A' },
+      { disc: 'especificos', unidade: 'Qualidade de segurado e serviços previdenciários', itens: ['10', '11.2'], questoes: 3, faixa: 'A' },
+      { disc: 'especificos', unidade: 'EC 103/2019', itens: ['16'], questoes: 2, faixa: 'A' }
+    ]
+  },
 
   // Metas: sem "meta" fixa por disciplina, a meta semanal = média das últimas 3 semanas de simulados + 5% das questões.
   metaSemanal: { semanas: 3, ganho: 0.05 },

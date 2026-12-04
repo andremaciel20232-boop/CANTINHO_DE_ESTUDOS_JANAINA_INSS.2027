@@ -34,6 +34,21 @@ test('mínimos de eliminação (item 8.13.4): P1 = 10, P2 = 21 e total = 36 pont
   assert.equal(cfg.eliminacao.zerarElimina, false);   // o edital não elimina por zerar uma área; só pelos três mínimos
 });
 
+test('itens por disciplina vêm da prova de 2022: 14 + 6 + 10 + 10 + 5 + 5 em P1 e 70 em P2', () => {
+  const q = id => porId(id).questoes;
+  assert.deepEqual([q('portugues'), q('etica'), q('constitucional'), q('administrativo'), q('informatica'), q('raciocinio'), q('especificos')], [14, 6, 10, 10, 5, 5, 70]);
+});
+
+test('incidência da prova de 2022: 120 itens, cada tópico do plano citado e com a faixa certa', () => {
+  const inc = cfg.incidencia.unidades;
+  assert.equal(inc.reduce((a, u) => a + u.questoes, 0), 120);
+  for (const d of cfg.disciplinas) assert.equal(inc.filter(u => u.disc === d.id).reduce((a, u) => a + u.questoes, 0), d.questoes, d.id);
+  const doPlano = {}; for (const [d, m] of Object.entries(cfg.plano.itens)) for (const [n, f] of Object.entries(m)) doPlano[d + '|' + n] = f;
+  const daInc = {}; for (const u of inc) for (const n of u.itens) daInc[u.disc + '|' + n] = u.faixa;
+  assert.deepEqual(daInc, doPlano);   // mesmos tópicos, mesma faixa (P = 3 itens ou mais; A = 1 ou 2)
+  assert.ok(Object.values(doPlano).filter(f => f === 'P').length >= 10);
+});
+
 test('conteúdo de P1 (item 14.2.2): Português 12, Ética 1, Constitucional 2, Administrativo 9, Informática 6, Raciocínio 4', () => {
   const topos = id => porId(id).linhas.filter(l => /^1 /.test(l)).length;
   assert.equal(topos('portugues'), 12); assert.equal(topos('etica'), 1); assert.equal(topos('constitucional'), 2);
@@ -113,6 +128,29 @@ test('Edital Verticalizado: 101 linhas, na ordem da configuração', async () =>
     await r.pagina.evaluate(() => { navigate('edital'); expandirTodosEdital(); });
     const n = await r.pagina.evaluate(() => { let t = 0; meusDados.forEach(d => percorrerNos(d.topicos, () => t++)); return t; });
     assert.equal(n, 101);
+    assert.deepEqual(r.erros, []);
+  } finally { await r.fechar(); }
+});
+
+test('plano: os níveis de 0 a 4 + a incidência de 2022 marcam 64 tópicos, e o Montar ciclo dá mais horas a P2 (70 dos 120 itens)', async () => {
+  const r = await A.abrir(T.browser, T.base, { edital: ID });
+  try {
+    r.pagina.on('dialog', d => d.accept());
+    await r.pagina.locator('#ci-abrir').click();
+    // nível 1 em tudo (peso alto) para isolar o efeito do peso da prova (itens x pontos)
+    for (const d of ['portugues', 'etica', 'constitucional', 'administrativo', 'informatica', 'raciocinio', 'especificos']) await r.pagina.locator(`input[name="nv-${d}"][value="1"]`).check({ force: true });
+    await Promise.all([r.pagina.waitForEvent('download'), r.pagina.locator('#plano-aplicar').click()]);
+    await r.pagina.waitForFunction(() => planoAplicado);
+    const e = await r.pagina.evaluate(() => {
+      let est = 0, altos = 0; meusDados.forEach(d => percorrerNos(d.topicos, n => { if (n.estrela) est++; if (n.estrela && n.peso === 'alto') altos++; }));
+      const R = mcCalcular(), horas = Object.fromEntries(R.discs.map((d, i) => [d.id, R.horas[i]]));
+      return { est, altos, horas, H: R.H };
+    });
+    assert.equal(e.est, 64);
+    assert.ok(e.altos >= 10 && e.altos < 64);
+    const total = Object.values(e.horas).reduce((a, b) => a + b, 0);
+    assert.ok(e.horas.especificos / total > 0.4, `P2 deveria receber a maior parte das horas (recebeu ${(e.horas.especificos / total * 100).toFixed(0)}%)`);
+    assert.ok(e.horas.especificos > e.horas.portugues);
     assert.deepEqual(r.erros, []);
   } finally { await r.fechar(); }
 });
